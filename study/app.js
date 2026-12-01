@@ -336,6 +336,11 @@ function syncBuiltins() {
     } else {
       if (src.group) have.group = src.group;
       // 同一題（id 相同）更新內容（例如新增詳解），作答紀錄不受影響；新題目加在後面
+      // 改版時被合併／拿掉的舊內建題（題目開頭符合 drop），且新版沒有的，就移除
+      if (src.drop) {
+        const keep = new Set(parsed.map((q) => q.id));
+        have.questions = have.questions.filter((q) => keep.has(q.id) || !src.drop.some((p) => (q.q || '').startsWith(p)));
+      }
       const byId = new Map(have.questions.map((q) => [q.id, q]));
       for (const q of parsed) {
         if (byId.has(q.id)) Object.assign(byId.get(q.id), q);
