@@ -3525,7 +3525,7 @@ Q: 下列人物的處境與文句配對，何者正確？（多選）
 `
 },
 {
-id: 'mid2-english', name: '英文 Unit 3～4', icon: '🔤', group: '第二次段考', version: 1, sources: [[".","自編・依課本 Unit 3"]],
+id: 'mid2-english', name: '英文 Unit 3～4', icon: '🔤', group: '第二次段考', version: 2, sources: [[".","自編・依課本 Unit 3"]],
 text: `
 ## U3 單字
 
@@ -3534,7 +3534,8 @@ Q: Losing the final game was a big ____ for our team, but we learned a lot from 
 (B) success
 (C) flavor
 (D) path
-解析: **failure** n. 失敗（fail + -ure）。句意：輸掉決賽是很大的失敗，但我們學到很多。
+解析: 【翻譯】輸掉決賽對我們隊來說是很大的**失敗**，但我們從中學到很多。
+**failure** n. 失敗（fail + -ure）。句意：輸掉決賽是很大的失敗，但我們學到很多。
 反義字：**success** 成功。
 
 Q: failure 的反義字（ANT）是？
@@ -3549,7 +3550,8 @@ Q: 「他因為沒能贏得比賽而沮喪」最適合的寫法是？
 (B) He is depressed about his failure of win the race.
 (C) He is depressed about his failure winning the race.
 (D) He is depressed about his fail to win the race.
-解析: 句型 **failure to V**（未能做某事）。
+解析: 【翻譯】他因為沒能贏得比賽而沮喪。
+句型 **failure to V**（未能做某事）。
 fail 是動詞，前面有 his 要接名詞 failure。
 
 Q: The clown's jokes were so ____ that all the kids kept laughing.
@@ -3557,7 +3559,8 @@ Q: The clown's jokes were so ____ that all the kids kept laughing.
 (B) amused
 (C) frozen
 (D) willing
-解析: **amusing** adj. 有趣的、好玩的（= funny, entertaining），用來形容「事物」令人發笑。
+解析: 【翻譯】小丑的笑話太**好笑**了，所有小孩都笑個不停。
+**amusing** adj. 有趣的、好玩的（= funny, entertaining），用來形容「事物」令人發笑。
 amused 是「（人）感到被逗樂的」。
 
 Q: amusing 的同義字是？
@@ -3572,7 +3575,8 @@ Q: The puppy's silly dance ____ the whole family.
 (B) amusing
 (C) amusement
 (D) gathered
-解析: 句子缺「動詞」，**amuse** vt. 逗樂、逗笑，過去式 **amused**。
+解析: 【翻譯】小狗傻傻的舞**逗樂了**全家人。
+句子缺「動詞」，**amuse** vt. 逗樂、逗笑，過去式 **amused**。
 amusing 是形容詞，不能當動詞用。
 
 Q: Before the trip, Kevin ____ all his camping gear and put it into his backpack.
@@ -3580,7 +3584,8 @@ Q: Before the trip, Kevin ____ all his camping gear and put it into his backpack
 (B) insisted
 (C) represented
 (D) displayed
-解析: **gather** vt./vi. 收集、聚集（SYN **collect**）。句意：出發前把露營裝備收集起來放進背包。
+解析: 【翻譯】出發旅行前，Kevin **收集**好所有露營裝備，放進背包裡。
+**gather** vt./vi. 收集、聚集（SYN **collect**）。句意：出發前把露營裝備收集起來放進背包。
 
 Q: gather 的同義字（SYN）是？
 (A) collect *
@@ -3595,7 +3600,8 @@ Q: The Red Cross is an international ____ that helps people in need.
 (B) organize
 (C) flavor
 (D) failure
-解析: **organization** n. [C] 組織、機構。前面有冠詞 an + 形容詞 international，要接名詞。
+解析: 【翻譯】紅十字會是一個幫助需要幫助的人的國際**組織**。
+**organization** n. [C] 組織、機構。前面有冠詞 an + 形容詞 international，要接名詞。
 英式拼法：organisation。
 
 Q: Our class is ____ a party for our teacher's birthday.
@@ -3603,21 +3609,24 @@ Q: Our class is ____ a party for our teacher's birthday.
 (B) organization
 (C) gathering of
 (D) insisting
-解析: **organize** vt. 組織、籌備；is + V-ing 現在進行式。
+解析: 【翻譯】我們班正在為老師的生日**籌備**派對。
+**organize** vt. 組織、籌備；is + V-ing 現在進行式。
 
 Q: 每個月捐錢「給」某組織，介系詞用？
 (A) donate money to an organization *
 (B) donate money for an organization
 (C) donate money at an organization
 (D) donate money with an organization
-解析: **donate A to B** 把 A 捐給 B（課本筆記標示「to → 給」）。
+解析: 【翻譯】捐錢給一個組織。
+**donate A to B** 把 A 捐給 B（課本筆記標示「to → 給」）。
 
 Q: The scientist is doing ____ on new ways to save energy.
 (A) research *
 (B) researches
 (C) a research
 (D) researching
-解析: **research** n. [U] 研究、調查，是**不可數名詞**，不加 a、不加 s。
+解析: 【翻譯】那位科學家正在**研究**節省能源的新方法。
+**research** n. [U] 研究、調查，是**不可數名詞**，不加 a、不加 s。
 固定用法：**do research on** + 主題（關於…的研究）。
 
 Q: 「對某主題做研究」，介系詞是？
@@ -3625,14 +3634,16 @@ Q: 「對某主題做研究」，介系詞是？
 (B) do research at
 (C) do research to
 (D) do research for
-解析: **do (some) research on** + 主題；on 表示「關於」。
+解析: 【翻譯】做關於……的研究。
+**do (some) research on** + 主題；on 表示「關於」。
 
 Q: The students were asked to ____ the history of their town for homework.
 (A) research *
 (B) display
 (C) freeze
 (D) embrace
-解析: **research** 也可當動詞 vt. 研究、調查。
+解析: 【翻譯】學生們被要求**研究**家鄉的歷史當作業。
+**research** 也可當動詞 vt. 研究、調查。
 字源：re（再一次）+ search（搜尋）。
 
 Q: The museum will ____ paintings by young artists next month.
@@ -3640,7 +3651,8 @@ Q: The museum will ____ paintings by young artists next month.
 (B) insist
 (C) gather on
 (D) represent of
-解析: **display** vt. 展示（SYN **exhibit**）。
+解析: 【翻譯】博物館下個月將**展示**年輕藝術家的畫作。
+**display** vt. 展示（SYN **exhibit**）。
 
 Q: display 當動詞的同義字是？
 (A) exhibit *
@@ -3654,28 +3666,32 @@ Q: 「把它們展示出來（陳列中）」的片語是？
 (B) put them in display
 (C) put them at display
 (D) put them for display
-解析: **on display** 陳列中、展出中。課文：Dr. West insisted on putting them on display.
+解析: 【翻譯】把它們展示出來（陳列）。
+**on display** 陳列中、展出中。課文：Dr. West insisted on putting them on display.
 
 Q: Lisa ____ practicing the piano for an hour every day.
 (A) insists on *
 (B) insists to
 (C) insists in
 (D) insists at
-解析: **insist on + V-ing**（堅持做…）。on 是介系詞，後面動詞要加 **-ing**。
+解析: 【翻譯】Lisa **堅持**每天練鋼琴一小時。
+**insist on + V-ing**（堅持做…）。on 是介系詞，後面動詞要加 **-ing**。
 
 Q: My mom insisted on ____ me to school in the rain.
 (A) driving *
 (B) drive
 (C) to drive
 (D) drove
-解析: insist **on** + **V-ing** → driving。
+解析: 【翻譯】我媽媽堅持下雨天**開車**送我上學。
+insist **on** + **V-ing** → driving。
 
 Q: Her ____ is to become a nurse and help sick people.
 (A) goal *
 (B) failure
 (C) flavor
 (D) period
-解析: **goal** n. [C] 目的、目標（SYN **aim**）。
+解析: 【翻譯】她的**目標**是成為護理師、幫助生病的人。
+**goal** n. [C] 目的、目標（SYN **aim**）。
 
 Q: goal 的同義字是？
 (A) aim *
@@ -3690,14 +3706,16 @@ Q: After years of hard work, Tina finally ____ her goal of becoming a pilot.
 (B) insisted
 (C) amused
 (D) gathered
-解析: **achieve one's goal** 達成目標。
+解析: 【翻譯】經過多年努力，Tina 終於**達成**了當飛行員的目標。
+**achieve one's goal** 達成目標。
 
 Q: I'm ____ tired today because I didn't sleep well last night.
 (A) particularly *
 (B) particular
 (C) period
 (D) particle
-解析: 修飾形容詞 tired 要用**副詞** **particularly**（特別、尤其）。
+解析: 【翻譯】我今天**特別**累，因為昨晚沒睡好。
+修飾形容詞 tired 要用**副詞** **particularly**（特別、尤其）。
 SYN：especially / in particular。
 
 Q: particularly 的同義字是？
@@ -3712,7 +3730,8 @@ Q: Grandpa only reads ____ kinds of books, such as history and travel books.
 (B) particularly
 (C) popular
 (D) frozen
-解析: 修飾名詞 kinds 用**形容詞** **particular**（特定的，SYN **specific**）。
+解析: 【翻譯】爺爺只看**特定**種類的書，例如歷史和旅遊書。
+修飾名詞 kinds 用**形容詞** **particular**（特定的，SYN **specific**）。
 
 Q: particular 當形容詞時的同義字是？
 (A) specific *
@@ -3726,7 +3745,8 @@ Q: The lake ____ last winter, so we could walk on the ice.
 (B) frozen
 (C) freezed
 (D) freeze
-解析: freeze 的三態：**freeze — froze — frozen**。last winter 是過去，用過去式 **froze**。
+解析: 【翻譯】湖水去年冬天**結冰了**，所以我們可以在冰上走。
+freeze 的三態：**freeze — froze — frozen**。last winter 是過去，用過去式 **froze**。
 不規則變化，沒有 freezed。
 
 Q: freeze 的反義字（ANT）是？
@@ -3741,21 +3761,24 @@ Q: Put the ____ fish in warm water before you cook it.
 (B) froze
 (C) freezing to
 (D) freeze
-解析: 修飾名詞 fish 用**形容詞** **frozen**（冷凍的，也是 freeze 的 p.p.）。
+解析: 【翻譯】煮之前先把**冷凍**魚放進溫水裡。
+修飾名詞 fish 用**形容詞** **frozen**（冷凍的，也是 freeze 的 p.p.）。
 
 Q: Purple is a ____ of red and blue.
 (A) mix *
 (B) mixes
 (C) mixing
 (D) period
-解析: **a mix of A and B**：A 和 B 的混合（物）。mix n. [sing.] 混合（SYN **blend**）。
+解析: 【翻譯】紫色是紅色和藍色的**混合**。
+**a mix of A and B**：A 和 B 的混合（物）。mix n. [sing.] 混合（SYN **blend**）。
 
 Q: My sister likes to mix orange juice ____ soda.
 (A) with *
 (B) to
 (C) of
 (D) at
-解析: **mix A with B**：把 A 和 B 混合（課本圈出 mixes … with）。
+解析: 【翻譯】我姊姊喜歡把柳橙汁**和**汽水混在一起。
+**mix A with B**：把 A 和 B 混合（課本圈出 mixes … with）。
 
 Q: mix 當名詞時的同義字是？
 (A) blend *
@@ -3769,7 +3792,8 @@ Q: Which ice cream ____ do you like best, chocolate or vanilla?
 (B) failure
 (C) period
 (D) goal
-解析: **flavor** n. [C] 味道、口味（SYN **taste**）；英式拼法 **flavour**。
+解析: 【翻譯】你最喜歡哪種冰淇淋**口味**，巧克力還是香草？
+**flavor** n. [C] 味道、口味（SYN **taste**）；英式拼法 **flavour**。
 
 Q: flavor 的英式拼法是？
 (A) flavour *
@@ -3783,7 +3807,8 @@ Q: We haven't seen each other for a long ____ of time.
 (B) goal
 (C) path
 (D) mix
-解析: **period** n. [C] 一段時間、時期。固定說法 **a long period of time**。
+解析: 【翻譯】我們很長一**段**時間沒見面了。
+**period** n. [C] 一段時間、時期。固定說法 **a long period of time**。
 課文：mark the end of a period of history（標誌一個歷史時期的結束）。
 
 Q: In many countries, the dove ____ peace.
@@ -3791,7 +3816,8 @@ Q: In many countries, the dove ____ peace.
 (B) representative
 (C) representation
 (D) presents of
-解析: **represent** vt. 象徵、表示（SYN **symbolize**, **stand for**）。主詞 the dove 第三人稱單數加 s。
+解析: 【翻譯】在許多國家，鴿子**象徵**和平。
+**represent** vt. 象徵、表示（SYN **symbolize**, **stand for**）。主詞 the dove 第三人稱單數加 s。
 
 Q: represent 的同義字，下列何者「不」是？
 (A) insist on *
@@ -3805,7 +3831,8 @@ Q: Each class sent a ____ to the student meeting.
 (B) represent
 (C) representation
 (D) represented
-解析: **representative** n. [C] 代表（人）。冠詞 a 後接名詞「人」。
+解析: 【翻譯】每班派了一位**代表**參加學生會議。
+**representative** n. [C] 代表（人）。冠詞 a 後接名詞「人」。
 representation n. 是「代表物、象徵」。
 
 Q: The statue is an important ____ of freedom.
@@ -3813,61 +3840,71 @@ Q: The statue is an important ____ of freedom.
 (B) representative
 (C) represent
 (D) represents
-解析: **representation** n. [C] 代表、象徵（物）。課本例：an important representation of unity（團結的象徵）。
+解析: 【翻譯】這座雕像是自由的重要**象徵**。
+**representation** n. [C] 代表、象徵（物）。課本例：an important representation of unity（團結的象徵）。
 
 Q: We had an ____ time at the beach with good food and music.
 (A) enjoyable *
 (B) enjoy
 (C) enjoying
 (D) enjoyed
-解析: **enjoyable** adj. 令人愉快的（fun and pleasant）；修飾名詞 time。
+解析: 【翻譯】我們在海邊有美食和音樂，度過了一段**愉快的**時光。
+**enjoyable** adj. 令人愉快的（fun and pleasant）；修飾名詞 time。
 
 Q: Amy is always willing ____ her classmates with math.
 (A) to help *
 (B) helping
 (C) help
 (D) on helping
-解析: **be willing to V**（願意做…）。課本圈出 willing **to**。
+解析: 【翻譯】Amy 總是**願意幫助**同學解數學。
+**be willing to V**（願意做…）。課本圈出 willing **to**。
 
 Q: Even though he was tired, Leo had a strong ____ to finish the marathon.
 (A) will *
 (B) willing
 (C) goal of
 (D) path
-解析: **will** n. [C][U] 意願、意志；**a strong will to V** 強烈的意志去做…。
+解析: 【翻譯】雖然很累，Leo 仍有完成馬拉松的強烈**意志**。
+**will** n. [C][U] 意願、意志；**a strong will to V** 強烈的意志去做…。
 
 Q: Older people may need time, but many are glad to ____ new technology.
 (A) embrace *
 (B) amuse
 (C) freeze
 (D) gather
-解析: **embrace** vt. 欣然接受；擁抱。embrace new technology＝欣然接受新科技。
+解析: 【翻譯】年長的人可能需要時間，但很多人都樂於**接受**新科技。
+**embrace** vt. 欣然接受；擁抱。embrace new technology＝欣然接受新科技。
 
 Q: There is a narrow ____ through the forest to the lake.
 (A) path *
 (B) period
 (C) flavor
 (D) goal
-解析: **path** n. [C] 道路、小徑。課文：their **path to success**（通往成功的道路）。
+解析: 【翻譯】有一條穿過森林通往湖邊的狹窄**小徑**。
+**path** n. [C] 道路、小徑。課文：their **path to success**（通往成功的道路）。
 
 Q: 「通往成功的道路」英文是？
 (A) the path to success *
 (B) the path of success to
 (C) the path at success
 (D) the path for succeed
-解析: **path to + N**：通往…的路（筆記：to = 通往）。
+解析: 【翻譯】通往成功的道路。
+**path to + N**：通往…的路（筆記：to = 通往）。
 
 Q: 填入單字（失敗，n.）：Don't be afraid of ____; it teaches you a lot.
 答: failure | failures
-解析: fail (v.) + -ure → **failure** (n.) 失敗。
+解析: 【翻譯】不要害怕**失敗**；它能教你很多。
+fail (v.) + -ure → **failure** (n.) 失敗。
 
 Q: 填入單字（研究，n./v.）：Anna is doing ____ on new ways to bake a cake.
 答: research
-解析: **research** [U] 不可數，不加 s。
+解析: 【翻譯】Anna 正在**研究**烤蛋糕的新方法。
+**research** [U] 不可數，不加 s。
 
 Q: 填入單字（目標，n.）：My ____ this year is to read twenty books.
 答: goal | aim
-解析: **goal** = aim 目標。
+解析: 【翻譯】我今年的**目標**是讀二十本書。
+**goal** = aim 目標。
 
 ## U3 認識字（Recognition）
 
@@ -3897,7 +3934,8 @@ Q: Her kind words ____ me to study harder.
 (B) displayed
 (C) froze
 (D) gathered
-解析: **motivate** vt. 激勵；句型 **motivate sb to V**（激勵某人去做…）。
+解析: 【翻譯】她親切的話**激勵**我更努力讀書。
+**motivate** vt. 激勵；句型 **motivate sb to V**（激勵某人去做…）。
 課文：this little thought finally motivated him **to** start the Museum of Failure。
 
 Q: insufficient 的意思是？
@@ -3924,7 +3962,8 @@ Q: diarrhea 的意思是？
 
 Q: 填入英文（vt. 激勵）：The coach knows how to ____ his players.
 答: motivate
-解析: **motivate** vt. 激勵。
+解析: 【翻譯】那位教練知道如何**激勵**他的球員。
+**motivate** vt. 激勵。
 
 ## U3 片語
 
@@ -3933,21 +3972,24 @@ Q: Jenny and I have a lot ____ common. We both love hiking and comics.
 (B) on
 (C) at
 (D) with
-解析: **have ... in common** 有…共通點（have a lot / nothing / something in common）。
+解析: 【翻譯】Jenny 和我有很多**共通點**。我們都喜歡健行和漫畫。
+**have ... in common** 有…共通點（have a lot / nothing / something in common）。
 
 Q: My brother and I have nothing in common. 意思是？
 (A) 我和哥哥毫無共通點 *
 (B) 我和哥哥什麼都一起做
 (C) 我和哥哥很普通
 (D) 我和哥哥沒有共同的朋友
-解析: have **nothing** in common：完全沒有共通點。
+解析: 【翻譯】我和哥哥毫無共通點。
+have **nothing** in common：完全沒有共通點。
 
 Q: The team needs to ____ a better plan before Friday.
 (A) come up with *
 (B) get tired of
 (C) go out of
 (D) be due to
-解析: **come up with** 提出（想法、計畫），相似：**think up**。
+解析: 【翻譯】團隊需要在星期五前**想出**更好的計畫。
+**come up with** 提出（想法、計畫），相似：**think up**。
 
 Q: come up with 的相似說法是？
 (A) think up *
@@ -3961,7 +4003,8 @@ Q: Ben got tired ____ eating noodles every day, so he tried rice.
 (B) with
 (C) at
 (D) for
-解析: **get / be tired of** + N/V-ing：厭倦…（= be bored with）。
+解析: 【翻譯】Ben 每天吃麵吃到**厭倦**了，所以改吃飯。
+**get / be tired of** + N/V-ing：厭倦…（= be bored with）。
 注意 **tired from** 是「因…而疲累」，意思不同。
 
 Q: be tired of 的同義說法是？
@@ -3976,7 +4019,8 @@ Q: The game was canceled ____ the heavy rain.
 (B) because
 (C) in common
 (D) so that
-解析: **due to** + 名詞：由於、因為（SYN **because of**）。
+解析: 【翻譯】**由於**大雨，比賽取消了。
+**due to** + 名詞：由於、因為（SYN **because of**）。
 because 是連接詞，後面要接**子句**（S + V），不能直接接 the heavy rain。
 
 Q: 下列何者可以替換 due to？
@@ -3991,22 +4035,26 @@ Q: Using a flip phone today is a bit ____ the times.
 (B) after
 (C) out of
 (D) due to
-解析: **behind the times** 過時、落伍（not modern）。
+解析: 【翻譯】現在還在用摺疊手機有點**過時**了。
+**behind the times** 過時、落伍（not modern）。
 
 Q: The small bookstore lost most of its customers and finally went out of ____.
 (A) business *
 (B) common
 (C) times
 (D) display
-解析: **go out of business** 破產、停業（to stop doing business because there is no money）。
+解析: 【翻譯】那家小書店失去大部分顧客，最後**倒閉**了。
+**go out of business** 破產、停業（to stop doing business because there is no money）。
 
 Q: 填入片語（破產，過去式）：The shop ____ ____ ____ ____ last year.
 答: went out of business
-解析: **go out of business** 的過去式：went out of business。
+解析: 【翻譯】那家店去年**倒閉**了。
+**go out of business** 的過去式：went out of business。
 
 Q: 填入片語（提出，現在式）：Can you ____ ____ ____ a good idea for the poster?
 答: come up with
-解析: **come up with** 提出（想法）。
+解析: 【翻譯】你可以為這張海報**想出**一個好點子嗎？
+**come up with** 提出（想法）。
 
 ## U3 字尾 -ure
 
@@ -4056,7 +4104,8 @@ Q: The airport shows the ____ time of every flight.
 (B) depart
 (C) departed
 (D) closure
-解析: 冠詞 the 後面修飾 time 的名詞：**departure time** 起飛（出發）時間。
+解析: 【翻譯】機場會顯示每班飛機的**起飛**時間。
+冠詞 the 後面修飾 time 的名詞：**departure time** 起飛（出發）時間。
 
 ## U3 文法：One／Another／The other
 
@@ -4075,21 +4124,24 @@ Q: I have three pets. One is a cat, another is a dog, and ____ is a rabbit.
 (B) another
 (C) other
 (D) others
-解析: 總共三個，最後剩下**特定的那一個**要加 the → **the other**。
+解析: 【翻譯】我有三隻寵物。一隻是貓，另一隻是狗，**最後一隻**是兔子。
+總共三個，最後剩下**特定的那一個**要加 the → **the other**。
 
 Q: There are three reasons. One reason is that it is cheap. ____ reason is that it is light. The other reason is that it is pretty.
 (A) Another *
 (B) The other
 (C) Other
 (D) Others
-解析: 第二個（還沒到最後）用 **Another** + 單數名詞。
+解析: 【翻譯】有三個理由。一個理由是它便宜，**另一個**理由是它很輕，最後一個理由是它很漂亮。
+第二個（還沒到最後）用 **Another** + 單數名詞。
 
 Q: Tom has two sisters. One is a teacher, and ____ is a nurse.
 (A) the other *
 (B) another
 (C) other
 (D) the another
-解析: **只有兩個**時：One…, **the other**…（剩下的就是那一個）。
+解析: 【翻譯】Tom 有兩個姊妹。一個是老師，**另一個**是護理師。
+**只有兩個**時：One…, **the other**…（剩下的就是那一個）。
 沒有 the another 這種說法。
 
 Q: 下列何者用法「錯誤」？
@@ -4097,18 +4149,21 @@ Q: 下列何者用法「錯誤」？
 (B) Another reason is that it is useful.
 (C) The other reason is that it is useful.
 (D) One reason is that it is useful.
-解析: another = an + other，已經有冠詞 an，**不能再加 the**。
+解析: 【翻譯】（錯誤句）另一個理由是它很有用。
+another = an + other，已經有冠詞 an，**不能再加 the**。
 
 Q: Among the three gifts, one is a book, another is a cap, and the other ____ a watch.
 (A) is *
 (B) are
 (C) be
 (D) were
-解析: the other 指「那一個」，是**單數** → 動詞用 **is**。
+解析: 【翻譯】在這三份禮物中，一份是書，另一份是帽子，最後一份**是**手錶。
+the other 指「那一個」，是**單數** → 動詞用 **is**。
 
 Q: 填入（三者中的第三個）：One is red, another is blue, and ____ ____ is green.
 答: the other
-解析: 三者最後一個：**the other**。
+解析: 【翻譯】一個是紅的，另一個是藍的，**最後一個**是綠的。
+三者最後一個：**the other**。
 
 ## U3 文法：間接問句
 
@@ -4125,28 +4180,32 @@ Q: Where could she find a post office? → Julie asked ____ find a post office.
 (B) where could she
 (C) could she where
 (D) she where could
-解析: 疑問詞 where + 主詞 she + 助動詞 could → **where she could**。
+解析: 【翻譯】她在哪裡可以找到郵局？→ Julie 問**她可以在哪裡**找到郵局。
+疑問詞 where + 主詞 she + 助動詞 could → **where she could**。
 
 Q: How should he organize the event? → Mr. Wu wants to know ____ the event.
 (A) how he should organize *
 (B) how should he organize
 (C) how does he organize
 (D) he how should organize
-解析: wh- + S + Aux + V：**how he should organize**。
+解析: 【翻譯】他應該如何籌辦這個活動？→ 吳先生想知道**他應該如何籌辦**這個活動。
+wh- + S + Aux + V：**how he should organize**。
 
 Q: When will the museum display the paintings? → Do you know ____ the paintings?
 (A) when the museum will display *
 (B) when will the museum display
 (C) when does the museum display
 (D) the museum when will display
-解析: 間接問句要恢復直述語序：**when the museum will display**。
+解析: 【翻譯】博物館什麼時候會展出這些畫？→ 你知道**博物館什麼時候會展出**這些畫嗎？
+間接問句要恢復直述語序：**when the museum will display**。
 
 Q: Why do so many products fail? → He wanted to understand ____.
 (A) why so many products fail *
 (B) why do so many products fail
 (C) why so many products do fail
 (D) why did so many products fail
-解析: 原句的 **do 是為了疑問句而加的助動詞**，改成間接問句要去掉，動詞還原：why so many products **fail**。
+解析: 【翻譯】為什麼這麼多產品失敗？→ 他想了解**為什麼這麼多產品會失敗**。
+原句的 **do 是為了疑問句而加的助動詞**，改成間接問句要去掉，動詞還原：why so many products **fail**。
 課文：He wanted to understand why so many products fail.
 
 Q: How do organizations come up with ideas? → Dr. West wanted to know ____ ideas.
@@ -4154,28 +4213,32 @@ Q: How do organizations come up with ideas? → Dr. West wanted to know ____ ide
 (B) how do organizations come up with
 (C) how organizations do come up with
 (D) how organizations comes up with
-解析: 去掉 do，主詞 organizations 是複數，動詞用原形 come：**how organizations come up with**。
+解析: 【翻譯】組織如何想出點子？→ West 博士想知道**組織如何想出**點子。
+去掉 do，主詞 organizations 是複數，動詞用原形 come：**how organizations come up with**。
 
 Q: Where does Amy live? → I don't know ____.
 (A) where Amy lives *
 (B) where does Amy live
 (C) where Amy live
 (D) where Amy does live
-解析: 去掉 does 後，主詞 Amy 第三人稱單數 → 動詞要加 s：**where Amy lives**。
+解析: 【翻譯】Amy 住在哪裡？→ 我不知道 **Amy 住在哪裡**。
+去掉 does 後，主詞 Amy 第三人稱單數 → 動詞要加 s：**where Amy lives**。
 
 Q: What did Ken buy yesterday? → Can you tell me ____ yesterday?
 (A) what Ken bought *
 (B) what did Ken buy
 (C) what Ken buy
 (D) what Ken did buy
-解析: 去掉 did，動詞改**過去式** bought：**what Ken bought**。
+解析: 【翻譯】Ken 昨天買了什麼？→ 你可以告訴我 **Ken 昨天買了什麼**嗎？
+去掉 did，動詞改**過去式** bought：**what Ken bought**。
 
 Q: 下列間接問句何者正確？
 (A) I wonder why she is crying. *
 (B) I wonder why is she crying.
 (C) I wonder why does she cry.
 (D) I wonder why she does is crying.
-解析: be 動詞的問句 Why is she crying? → 間接問句把 is 放回主詞後面：why **she is** crying。
+解析: 【翻譯】我想知道她為什麼在哭。
+be 動詞的問句 Why is she crying? → 間接問句把 is 放回主詞後面：why **she is** crying。
 
 ## U3 課文理解
 
@@ -4184,7 +4247,8 @@ Q: According to the reading, a product usually succeeds for three reasons. Which
 (B) It is useful.
 (C) It is much better than older products.
 (D) It is amusing.
-解析: 課文三個成功原因：
+解析: 【翻譯】根據課文，產品通常因為三個理由而成功。下列何者「不是」其中之一？ → 答：它非常便宜。
+課文三個成功原因：
 1. **useful**（實用）
 2. **much better than older products**（比舊產品好很多）
 3. **amusing**（有趣）
@@ -4195,7 +4259,8 @@ Q: In the sentence "it is much better than older products," the word "much" is u
 (B) show the number of products
 (C) mean "many"
 (D) show the past tense
-解析: **much / a lot / far / even / a little / a bit** + 比較級：用來**加強或修飾比較級**。
+解析: 【翻譯】在「它比舊產品好得多」這句中，much 的作用是？ → 答：加強比較級的語氣。
+**much / a lot / far / even / a little / a bit** + 比較級：用來**加強或修飾比較級**。
 much better＝好很多。
 
 Q: Who started the Museum of Failure?
@@ -4203,14 +4268,16 @@ Q: Who started the Museum of Failure?
 (B) Olinka Vištica
 (C) A toothpaste company
 (D) Google
-解析: 課文：Dr. Samuel West 收集失敗產品，創立 Museum of Failure（失敗博物館）。
+解析: 【翻譯】誰創立了失敗博物館？ → 答：Samuel West 博士。
+課文：Dr. Samuel West 收集失敗產品，創立 Museum of Failure（失敗博物館）。
 
 Q: Where and when was the Museum of Failure started?
 (A) In Sweden, in 2017 *
 (B) In Croatia, in 2006
 (C) In the USA, in 2017
 (D) In Sweden, in 2006
-解析: 失敗博物館：**瑞典（Sweden）、2017 年**。
+解析: 【翻譯】失敗博物館在何時、何地創立？ → 答：2017 年，在瑞典。
+失敗博物館：**瑞典（Sweden）、2017 年**。
 2006 年、克羅埃西亞（Croatia）是「失戀博物館」。
 
 Q: At first, what did Dr. West want to know?
@@ -4218,7 +4285,8 @@ Q: At first, what did Dr. West want to know?
 (B) Why people break up
 (C) How to make frozen dinners
 (D) Where to build a museum in Croatia
-解析: 課文第 2 段：At first, he wanted to know **how organizations come up with ideas for new products**。
+解析: 【翻譯】一開始，West 博士想知道什麼？ → 答：組織如何想出新產品的點子。
+課文第 2 段：At first, he wanted to know **how organizations come up with ideas for new products**。
 後來他對成功故事感到厭倦（got tired of boring success stories）。
 
 Q: Which museum gave Dr. West the idea of building a museum of failed products?
@@ -4226,28 +4294,32 @@ Q: Which museum gave Dr. West the idea of building a museum of failed products?
 (B) The Museum of Success
 (C) The Museum of Modern Art
 (D) The Museum of Toys
-解析: 他參觀了位於克羅埃西亞札格雷布（Zagreb, Croatia）的 **Museum of Broken Relationships**（失戀博物館），因此得到靈感。
+解析: 【翻譯】哪一座博物館讓 West 博士想到要蓋一座失敗產品博物館？ → 答：失戀博物館。
+他參觀了位於克羅埃西亞札格雷布（Zagreb, Croatia）的 **Museum of Broken Relationships**（失戀博物館），因此得到靈感。
 
 Q: What does the Museum of Broken Relationships display?
 (A) Objects from failed relationships and the stories behind them *
 (B) Failed products from big companies
 (C) Old smartphones
 (D) Paintings of famous couples
-解析: 課文：a museum that displays objects from failed relationships **along with the stories behind them**（連同背後的故事）。
+解析: 【翻譯】失戀博物館展示什麼？ → 答：來自失敗感情的物品，以及它們背後的故事。
+課文：a museum that displays objects from failed relationships **along with the stories behind them**（連同背後的故事）。
 
 Q: According to the reading, what is the goal of the Museum of Failure?
 (A) To encourage people to think about why a product failed *
 (B) To laugh at failed products
 (C) To sell old products
 (D) To show only successful products
-解析: 課文句型 **not A but B**（不是 A 而是 B）：the goal was **not to laugh at** failed products **but to encourage** people to think about why a product failed。
+解析: 【翻譯】根據課文，失敗博物館的目標是什麼？ → 答：鼓勵人們思考一項產品為什麼會失敗。
+課文句型 **not A but B**（不是 A 而是 B）：the goal was **not to laugh at** failed products **but to encourage** people to think about why a product failed。
 
 Q: Which of the following is NOT one of the three products mentioned in paragraph 3?
 (A) An LED light bulb *
 (B) A plastic bike
 (C) Google Glass
 (D) A frozen dinner made by Colgate
-解析: 第 3 段用 **One… Another… The other…** 介紹三樣：塑膠腳踏車、Google Glass、高露潔（牙膏公司）的冷凍晚餐。
+解析: 【翻譯】下列何者「不是」第三段提到的三項產品之一？ → 答：LED 燈泡。
+第 3 段用 **One… Another… The other…** 介紹三樣：塑膠腳踏車、Google Glass、高露潔（牙膏公司）的冷凍晚餐。
 LED 燈泡是第 1 段提到的**成功**產品。
 
 Q: The frozen dinner in the museum was made by ____.
@@ -4255,14 +4327,16 @@ Q: The frozen dinner in the museum was made by ____.
 (B) a soda company
 (C) a computer company
 (D) a bike company
-解析: The other is a frozen dinner which was made by **Colgate, the toothpaste company**（牙膏公司）。
+解析: 【翻譯】博物館裡的冷凍晚餐是由**一家牙膏公司**製造的。
+The other is a frozen dinner which was made by **Colgate, the toothpaste company**（牙膏公司）。
 
 Q: According to the reading, why did those cool products end up as failures?
 (A) Because of wrong business strategies *
 (B) Because they were too cheap
 (C) Because they were too amusing
 (D) Because nobody made them
-解析: 課文：ended up as failures **due to the wrong business strategies**，例如：
+解析: 【翻譯】根據課文，那些很酷的產品為什麼最後失敗了？ → 答：因為錯誤的商業策略。
+課文：ended up as failures **due to the wrong business strategies**，例如：
 - poor marketing（行銷不佳）
 - insufficient knowledge of the target customers（不了解目標客群）
 - bad timing（時機不對）
@@ -4272,28 +4346,32 @@ Q: Which is NOT given as an example of a wrong business strategy?
 (B) Poor marketing
 (C) Bad timing
 (D) Insufficient knowledge of the target customers
-解析: 課文舉的三個例子：poor marketing、insufficient knowledge of the target customers、bad timing。
+解析: 【翻譯】下列何者「不是」課文舉出的錯誤商業策略？ → 答：顏色太多。
+課文舉的三個例子：poor marketing、insufficient knowledge of the target customers、bad timing。
 
 Q: Why did few people like Coca-Cola BlāK?
 (A) Its flavor — it was a mix of Coke and coffee *
 (B) It caused diarrhea
 (C) It was too expensive
 (D) It was behind the times
-解析: BlāK 是 **a mix of Coke and coffee**（可樂加咖啡），but few people liked its **flavor**（味道）。
+解析: 【翻譯】為什麼很少人喜歡 Coca-Cola BlāK？ → 答：因為它的味道——它是可樂和咖啡的混合。
+BlāK 是 **a mix of Coke and coffee**（可樂加咖啡），but few people liked its **flavor**（味道）。
 
 Q: What was the problem with Pringles's fat-free potato chips?
 (A) One of its ingredients could cause diarrhea. *
 (B) They tasted terrible.
 (C) They were frozen.
 (D) Nobody knew about them.
-解析: 課文：they **tasted fine**, but one of its ingredients **could cause diarrhea**（可能造成腹瀉）。屬於 physical problems（身體上的問題）。
+解析: 【翻譯】品客的無脂洋芋片有什麼問題？ → 答：它的其中一種成分可能造成腹瀉。
+課文：they **tasted fine**, but one of its ingredients **could cause diarrhea**（可能造成腹瀉）。屬於 physical problems（身體上的問題）。
 
 Q: In the reading, "few people liked its flavor" means ____.
 (A) not many people liked its flavor *
 (B) some people liked its flavor
 (C) many people liked its flavor
 (D) everyone liked its flavor
-解析: **few** + 可數複數：很少、幾乎沒有（否定意味）。
+解析: 【翻譯】課文中「很少人喜歡它的味道」的意思是**沒有很多人喜歡它的味道**。
+**few** + 可數複數：很少、幾乎沒有（否定意味）。
 a few 是「一些」，意思是肯定的。
 
 Q: What does the Blockbuster DVD case represent?
@@ -4301,7 +4379,8 @@ Q: What does the Blockbuster DVD case represent?
 (B) A new and popular company
 (C) A food that caused physical problems
 (D) A museum in Sweden
-解析: It **represents** a once-successful company that **fell behind the times** and **went out of business** in the end.
+解析: 【翻譯】百視達（Blockbuster）的 DVD 盒象徵什麼？ → 答：一家曾經成功、後來跟不上時代的公司。
+It **represents** a once-successful company that **fell behind the times** and **went out of business** in the end.
 once-successful：曾經成功的。
 
 Q: 課文中 "mark the end of a period of history" 的意思最接近？
@@ -4309,7 +4388,8 @@ Q: 課文中 "mark the end of a period of history" 的意思最接近？
 (B) 在歷史課本上做記號
 (C) 歷史考試的分數
 (D) 開創新的歷史
-解析: **mark** v. 標誌；**period** 時期。某些展品象徵一個時代的結束（例如 DVD 出租店）。
+解析: 【翻譯】標誌著一段歷史時期的結束。
+**mark** v. 標誌；**period** 時期。某些展品象徵一個時代的結束（例如 DVD 出租店）。
 
 Q: 「In contrast」在課文中的意思是？
 (A) 對比之下 *
@@ -4324,7 +4404,8 @@ Q: According to the last paragraph, by learning about failed products, people ma
 (B) stop trying new things
 (C) laugh at other people
 (D) buy more products
-解析: 課文：people may be more **willing to embrace** their failures and become braver on their **path to success**。
+解析: 【翻譯】根據最後一段，藉由了解失敗的產品，人們可能會**更願意坦然接受自己的失敗**。
+課文：people may be more **willing to embrace** their failures and become braver on their **path to success**。
 **By + V-ing**：藉由做…。
 
 Q: 課文中 "At first" 可以替換成？
@@ -4339,14 +4420,16 @@ Q: These products ended up ____ failures.
 (B) to
 (C) with
 (D) for
-解析: **end up as** + N：最後成為…（as 介系詞「作為」）。
+解析: 【翻譯】這些產品最後**成為**失敗品。
+**end up as** + N：最後成為…（as 介系詞「作為」）。
 
 Q: His small idea turned out ____ a big success.
 (A) to be *
 (B) be
 (C) being
 (D) been
-解析: **turn out to be** + N/adj：結果是…。
+解析: 【翻譯】他的小點子結果**成為**一個很大的成功。
+**turn out to be** + N/adj：結果是…。
 課文：it turned out to be a big success。
 
 Q: ____ some products have become great successes, many others have failed.
@@ -4354,7 +4437,8 @@ Q: ____ some products have become great successes, many others have failed.
 (B) Because
 (C) So
 (D) Due to
-解析: **While** 而、雖然（連接詞，表對比）。
+解析: 【翻譯】**雖然**有些產品大獲成功，但還有許多產品失敗了。
+**While** 而、雖然（連接詞，表對比）。
 Although 也可以；due to 後面只能接名詞。
 
 Q: 「Cultural Note」介紹的失戀博物館是由誰、在何時成立？
@@ -4371,49 +4455,56 @@ Q: Our school will hold a singing ____ next month. Do you want to join?
 (B) code
 (C) bug
 (D) link
-解析: **contest** n. [C] 比賽。
+解析: 【翻譯】我們學校下個月要舉辦歌唱**比賽**。你想參加嗎？
+**contest** n. [C] 比賽。
 
 Q: Click this ____ to watch the video.
 (A) link *
 (B) contest
 (C) opinion
 (D) path
-解析: **link** n. [C] 連結。
+解析: 【翻譯】點這個**連結**觀看影片。
+**link** n. [C] 連結。
 
 Q: In my ____, this plan is the best.
 (A) opinion *
 (B) code
 (C) failure
 (D) period
-解析: **opinion** n. [C] 意見；**In my opinion** 依我看。
+解析: 【翻譯】依我**看**，這個計畫是最好的。
+**opinion** n. [C] 意見；**In my opinion** 依我看。
 
 Q: The program can't run because there's a ____ in the code.
 (A) bug *
 (B) link
 (C) contest
 (D) goal
-解析: **bug** n. [C]（程式）錯誤。修 bug = debug。
+解析: 【翻譯】程式無法執行，因為程式碼裡有一個**錯誤（bug）**。
+**bug** n. [C]（程式）錯誤。修 bug = debug。
 
 Q: The engineer is writing ____ for a new app.
 (A) code *
 (B) bug
 (C) opinion
 (D) contest
-解析: **code** n. 程式、代碼。
+解析: 【翻譯】那位工程師正在為新 app 寫**程式碼**。
+**code** n. 程式、代碼。
 
 Q: Let's ____ our answers once more before we hand in the test.
 (A) go over *
 (B) go out of
 (C) come up with
 (D) get tired of
-解析: **go over** 重新查看、檢查。
+解析: 【翻譯】交考卷前，我們再**檢查**一次答案吧。
+**go over** 重新查看、檢查。
 
 Q: Let's see if your solution is ____.
 (A) workable *
 (B) work
 (C) worker
 (D) working of
-解析: **workable** adj. 行得通的、可行的（work + -able）。對話：Let's see if your solution is workable.
+解析: 【翻譯】我們來看看你的解決辦法是否**可行**。
+**workable** adj. 行得通的、可行的（work + -able）。對話：Let's see if your solution is workable.
 
 ## U3 綜合
 
@@ -4437,21 +4528,24 @@ Q: This writer is famous ____ her funny stories.
 (B) of
 (C) to
 (D) at
-解析: **be famous for** + N：因…而有名。
+解析: 【翻譯】這位作家**因為**她有趣的故事而出名。
+**be famous for** + N：因…而有名。
 
 Q: His jokes always make the readers ____.
 (A) laugh *
 (B) to laugh
 (C) laughing at
 (D) laughed
-解析: 使役動詞 **make + 受詞 + 原形 V**（課本圈出 make … laugh）。
+解析: 【翻譯】他的笑話總是讓讀者**笑**。
+使役動詞 **make + 受詞 + 原形 V**（課本圈出 make … laugh）。
 
 Q: Dr. West was interested ____ gathering failed products.
 (A) in *
 (B) on
 (C) at
 (D) with
-解析: **be interested in + N/V-ing** 對…有興趣。
+解析: 【翻譯】West 博士**對**收集失敗產品很有興趣。
+**be interested in + N/V-ing** 對…有興趣。
 `
 },
 {
@@ -5557,7 +5651,7 @@ Q: 「三顧茅廬」的故事中，劉備請出山的人物是誰？
 `
 },
 {
-id: 'builtin-english', name: '英文', icon: '🔤', version: 1, sources: [[".","自編・高職常考觀念"]],
+id: 'builtin-english', name: '英文', icon: '🔤', version: 2, sources: [[".","自編・高職常考觀念"]],
 text: `
 ## 單字
 
@@ -5566,21 +5660,24 @@ Q: The opposite of "ancient" is ___.
 (B) old
 (C) historic
 (D) antique
-解析: ancient 古老的 ↔ modern 現代的。
+解析: 【翻譯】「古老的」的反義詞是**現代的**。
+ancient 古老的 ↔ modern 現代的。
 
 Q: She is very ___ about her future; she always believes good things will happen.
 (A) optimistic *
 (B) pessimistic
 (C) anxious
 (D) nervous
-解析: optimistic 樂觀的；pessimistic 悲觀的。
+解析: 【翻譯】她對未來非常**樂觀**；她總是相信好事會發生。
+optimistic 樂觀的；pessimistic 悲觀的。
 
 Q: Please ___ the lights when you leave the room.
 (A) turn off *
 (B) turn up
 (C) take off
 (D) put on
-解析: turn off 關掉；turn up 調大聲；take off 脫下／起飛。
+解析: 【翻譯】離開房間時請**關**燈。
+turn off 關掉；turn up 調大聲；take off 脫下／起飛。
 
 Q: 「resistor」的中文意思是？
 (A) 電容器
@@ -5601,34 +5698,39 @@ Q: The company plans to ___ ten new engineers this year.
 (B) fire
 (C) retire
 (D) admire
-解析: hire 僱用；fire 解僱；retire 退休；admire 欽佩。
+解析: 【翻譯】這家公司今年打算**雇用**十位新工程師。
+hire 僱用；fire 解僱；retire 退休；admire 欽佩。
 
 Q: He was so ___ after the long trip that he fell asleep right away.
 (A) exhausted *
 (B) excited
 (C) energetic
 (D) curious
-解析: exhausted 筋疲力盡的。
+解析: 【翻譯】長途旅行後他**累壞了**，馬上就睡著了。
+exhausted 筋疲力盡的。
 
 Q: Before the experiment, the teacher asked us to ___ the instructions carefully.
 (A) follow *
 (B) borrow
 (C) swallow
 (D) allow
+解析: 【翻譯】實驗前，老師要我們仔細**遵守**說明。
 
 Q: Smartphones have become an ___ part of our daily lives.
 (A) essential *
 (B) optional
 (C) awful
 (D) ancient
-解析: essential 必要的、不可或缺的。
+解析: 【翻譯】智慧型手機已成為我們日常生活中**不可或缺的**一部分。
+essential 必要的、不可或缺的。
 
 Q: The movie was so ___ that I fell asleep.
 (A) bored
 (B) boring *
 (C) excited
 (D) interest
-解析: 形容「事物令人…」用 -ing；形容「人感到…」用 -ed。
+解析: 【翻譯】那部電影太**無聊**了，我都睡著了。
+形容「事物令人…」用 -ing；形容「人感到…」用 -ed。
 
 Q: 請寫出「電壓」的英文單字。
 答: voltage
@@ -5640,109 +5742,125 @@ Q: She ___ to school by bus every day.
 (B) goes *
 (C) going
 (D) gone
-解析: 現在簡單式，第三人稱單數動詞加 -s／-es。
+解析: 【翻譯】她每天搭公車**去**上學。
+現在簡單式，第三人稱單數動詞加 -s／-es。
 
 Q: I ___ my homework when my mother came home yesterday.
 (A) do
 (B) am doing
 (C) was doing *
 (D) have done
-解析: 過去某時間點正在進行的動作，用過去進行式。
+解析: 【翻譯】昨天我媽媽回家時，我**正在寫**作業。
+過去某時間點正在進行的動作，用過去進行式。
 
 Q: They ___ in Taipei since 2020.
 (A) live
 (B) lived
 (C) have lived *
 (D) are living
-解析: since + 過去時間點，用現在完成式。
+解析: 【翻譯】他們從 2020 年起就**一直住**在台北。
+since + 過去時間點，用現在完成式。
 
 Q: If I ___ you, I would study harder.
 (A) am
 (B) was
 (C) were *
 (D) be
-解析: 與現在事實相反的假設語氣，be 動詞一律用 were。
+解析: 【翻譯】如果我**是**你，我會更努力讀書。
+與現在事實相反的假設語氣，be 動詞一律用 were。
 
 Q: This is the boy ___ won the science contest.
 (A) who *
 (B) which
 (C) whom
 (D) whose
-解析: 先行詞是人，且在子句中當主詞，用 who。
+解析: 【翻譯】這就是贏得科展的那個男孩。
+先行詞是人，且在子句中當主詞，用 who。
 
 Q: The bridge ___ in 1990.
 (A) built
 (B) was built *
 (C) has built
 (D) is building
-解析: 橋是「被建造」，用過去式被動語態。
+解析: 【翻譯】這座橋**建於** 1990 年。
+橋是「被建造」，用過去式被動語態。
 
 Q: He is interested ___ robotics.
 (A) on
 (B) at
 (C) in *
 (D) for
-解析: be interested in 對…有興趣。
+解析: 【翻譯】他**對**機器人學有興趣。
+be interested in 對…有興趣。
 
 Q: You'd better ___ late again.
 (A) not be *
 (B) not to be
 (C) don't be
 (D) not being
-解析: had better + (not) + 原形動詞。
+解析: 【翻譯】你最好**不要**再遲到了。
+had better + (not) + 原形動詞。
 
 Q: Neither Tom nor his brothers ___ at home now.
 (A) is
 (B) are *
 (C) be
 (D) been
-解析: neither A nor B，動詞跟最靠近的 B（brothers）一致。
+解析: 【翻譯】Tom 和他的兄弟現在都不在家。
+neither A nor B，動詞跟最靠近的 B（brothers）一致。
 
 Q: I'm looking forward to ___ you soon.
 (A) see
 (B) seeing *
 (C) saw
 (D) be seen
-解析: look forward to 的 to 是介系詞，後面接動名詞。
+解析: 【翻譯】我很期待很快**見到**你。
+look forward to 的 to 是介系詞，後面接動名詞。
 
 Q: This laptop is ___ than that one.
 (A) expensiver
 (B) more expensive *
 (C) most expensive
 (D) expensive
-解析: 多音節形容詞的比較級用 more + 原級。
+解析: 【翻譯】這台筆電比那台**更貴**。
+多音節形容詞的比較級用 more + 原級。
 
 Q: There ___ a lot of students in the lab now.
 (A) is
 (B) are *
 (C) was
 (D) has
-解析: a lot of students 是複數，用 are。
+解析: 【翻譯】現在實驗室裡**有**很多學生。
+a lot of students 是複數，用 are。
 
 Q: He stopped ___ because he wanted to stay healthy.
 (A) smoke
 (B) smoking *
 (C) to smoke
 (D) smoked
-解析: stop + V-ing 停止做某事；stop + to V 停下來去做某事。
+解析: 【翻譯】他**戒菸**了，因為他想保持健康。
+stop + V-ing 停止做某事；stop + to V 停下來去做某事。
 
 Q: Not until midnight ___ come home.
 (A) he did
 (B) did he *
 (C) he does
 (D) does he
-解析: Not until 放句首要倒裝：助動詞 + 主詞 + 原形動詞。
+解析: 【翻譯】**他**直到半夜才回家。
+Not until 放句首要倒裝：助動詞 + 主詞 + 原形動詞。
 
 Q: 下列哪些句子文法正確？
 (A) She has finished her report. *
 (B) He don't like coffee.
 (C) They were playing basketball at 5 p.m. yesterday. *
 (D) I have went to Japan.
-解析: (B) 應為 doesn't；(D) 應為 have gone / have been。
+解析: 【翻譯】她已經完成報告了。／昨天下午五點他們正在打籃球。
+(B) 應為 doesn't；(D) 應為 have gone / have been。
 
 Q: 填入正確的動詞形式：He has ___ (write) three letters today.
 答: written
-解析: 現在完成式 have/has + 過去分詞，write → wrote → written。
+解析: 【翻譯】他今天已經**寫**了三封信。
+現在完成式 have/has + 過去分詞，write → wrote → written。
 
 ## 會話
 
@@ -5751,14 +5869,16 @@ Q: A: "Would you mind opening the window?" B: "___ It's really hot in here."
 (B) Yes, I mind.
 (C) No, thanks.
 (D) That's too bad.
-解析: Would you mind…? 回答「不介意」要說 Not at all. / Of course not.
+解析: 【翻譯】A：「你介意打開窗戶嗎？」B：「**一點也不介意。**這裡真的好熱。」
+Would you mind…? 回答「不介意」要說 Not at all. / Of course not.
 
 Q: A: "How often do you go to the gym?" B: "___"
 (A) Twice a week. *
 (B) For two hours.
 (C) By bus.
 (D) Two kilometers.
-解析: How often 問頻率；How long 問多久；How 問方式；How far 問距離。
+解析: 【翻譯】A：「你多久去一次健身房？」B：「**一週兩次。**」
+How often 問頻率；How long 問多久；How 問方式；How far 問距離。
 `
 },
 {
