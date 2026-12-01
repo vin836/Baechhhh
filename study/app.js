@@ -325,6 +325,14 @@ function assignIds(questions, oldQuestions, bankId) {
 }
 
 function syncBuiltins() {
+  // 已從程式移除的內建題庫：手機上也刪掉（題目紀錄一起清）
+  const gone = new Set(window.REMOVED_BUILTINS || []);
+  const dead = state.banks.filter((b) => gone.has(b.id));
+  if (dead.length) {
+    dead.forEach((b) => b.questions.forEach((q) => delete state.records[q.id]));
+    state.banks = state.banks.filter((b) => !dead.includes(b));
+    if (state.current?.items?.some((it) => gone.has(it.b))) state.current = null;
+  }
   for (const src of BUILTIN) {
     if ((state.builtinVersions[src.id] || 0) >= src.version) continue;
     const parsed = assignIds(parseText(src.text).questions, [], src.id);
