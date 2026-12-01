@@ -388,3 +388,5 @@ a.btn { text-decoration: none; color: inherit; }
 .ai-batch { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: rgba(127,127,127,.08); font-size: .92rem; }
 .ai-batch.run { background: var(--primary-soft); }
 #aiText { min-height: 260px; }
+
+.tag.src { background: transparent; border: 1px dashed var(--line); color: var(--muted); }

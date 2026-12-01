@@ -2,7 +2,7 @@
  * 格式說明見 app.js 的 FORMAT_HELP；修改內容後請把 version +1，使用者開啟時會自動補上新題目。 */
 window.BUILTIN_BANKS = [
 {
-id: 'mid2-electronics', name: '電子學 Ch3～4', icon: '🔌', group: '第二次段考', version: 4,
+id: 'mid2-electronics', name: '電子學 Ch3～4', icon: '🔌', group: '第二次段考', version: 4, sources: [[".","自編・依課本 Ch3～4"]],
 text: `
 ## 3-1 BJT 構造及特性
 
@@ -1726,7 +1726,7 @@ Q: BJT 放大電路實驗中，示波器 CH1 量 vi、CH2 量 vo（AC 耦合、I
 `
 },
 {
-id: 'mid2-math', name: '數學 2-3～3-2', icon: '📐', group: '第二次段考', version: 1,
+id: 'mid2-math', name: '數學 2-3～3-2', icon: '📐', group: '第二次段考', version: 1, sources: [[".","自編・依課本 2-3～3-2"]],
 text: `
 ## 2-3 對數
 
@@ -2386,7 +2386,7 @@ Q: 關於空間向量的內積，下列哪些正確？
 `
 },
 {
-id: 'mid2-chinese', name: '國文：出師表等四篇', icon: '📖', group: '第二次段考', version: 3,
+id: 'mid2-chinese', name: '國文：出師表等四篇', icon: '📖', group: '第二次段考', version: 3, sources: [["進階|超難","自編・參考高中段考考點"],[".","自編・依課本"]],
 text: `
 ## 出師表
 
@@ -3525,7 +3525,7 @@ Q: 下列人物的處境與文句配對，何者正確？（多選）
 `
 },
 {
-id: 'mid2-english', name: '英文 Unit 3～4', icon: '🔤', group: '第二次段考', version: 1,
+id: 'mid2-english', name: '英文 Unit 3～4', icon: '🔤', group: '第二次段考', version: 1, sources: [[".","自編・依課本 Unit 3"]],
 text: `
 ## U3 單字
 
@@ -4455,7 +4455,7 @@ Q: Dr. West was interested ____ gathering failed products.
 `
 },
 {
-id: 'builtin-elec', name: '基本電學（含實習）', icon: '⚡', version: 1,
+id: 'builtin-elec', name: '基本電學（含實習）', icon: '⚡', version: 1, sources: [[".","自編・高職常考觀念"]],
 text: `
 ## 電學基本概念
 
@@ -4693,7 +4693,7 @@ Q: 關於用電安全與觸電急救，下列何者錯誤？
 `
 },
 {
-id: 'builtin-electronics', name: '電子學（含實習）', icon: '🔌', version: 1,
+id: 'builtin-electronics', name: '電子學（含實習）', icon: '🔌', version: 1, sources: [[".","自編・高職常考觀念"]],
 text: `
 ## 半導體與二極體
 
@@ -4916,7 +4916,7 @@ Q: 關於三端穩壓 IC 7805，下列哪些敘述正確？
 `
 },
 {
-id: 'builtin-digital', name: '數位邏輯（含實習）', icon: '🔢', version: 1,
+id: 'builtin-digital', name: '數位邏輯（含實習）', icon: '🔢', version: 1, sources: [[".","自編・高職常考觀念"]],
 text: `
 ## 數字系統
 
@@ -5137,7 +5137,7 @@ Q: 74 系列中，內含 6 個反相器（NOT）的 IC 編號是 74 後面接什
 `
 },
 {
-id: 'builtin-mcu', name: '微處理機／程式設計', icon: '💻', version: 1,
+id: 'builtin-mcu', name: '微處理機／程式設計', icon: '💻', version: 1, sources: [[".","自編・高職常考觀念"]],
 text: `
 ## 微處理機基礎
 
@@ -5349,7 +5349,7 @@ Q: C 語言中用來把文字輸出到螢幕的標準函式是？（只填函式
 `
 },
 {
-id: 'builtin-chinese', name: '國文', icon: '📖', version: 1,
+id: 'builtin-chinese', name: '國文', icon: '📖', version: 1, sources: [[".","自編・高職常考觀念"]],
 text: `
 ## 字音字形
 
@@ -5557,7 +5557,7 @@ Q: 「三顧茅廬」的故事中，劉備請出山的人物是誰？
 `
 },
 {
-id: 'builtin-english', name: '英文', icon: '🔤', version: 1,
+id: 'builtin-english', name: '英文', icon: '🔤', version: 1, sources: [[".","自編・高職常考觀念"]],
 text: `
 ## 單字
 
@@ -5762,7 +5762,7 @@ Q: A: "How often do you go to the gym?" B: "___"
 `
 },
 {
-id: 'builtin-math', name: '數學', icon: '📐', version: 1,
+id: 'builtin-math', name: '數學', icon: '📐', version: 1, sources: [[".","自編・高職常考觀念"]],
 text: `
 ## 直線與二次函數
 

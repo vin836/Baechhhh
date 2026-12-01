@@ -463,6 +463,8 @@ Object.assign(ACTIONS, {
     } else b = getBank(tgt);
     const have = new Set(b.questions.map((q) => normAns(q.q)));
     const fresh = questions.filter((q) => !have.has(normAns(q.q)));
+    const tag = `AI 產生${aiJob.hint ? '・' + aiJob.hint : ''}`;
+    fresh.forEach((q) => { if (!q.source) q.source = tag; });
     assignIds(fresh, [], b.id);
     const used = new Set(b.questions.map((q) => q.id));
     fresh.forEach((q) => { while (used.has(q.id)) q.id = `${b.id}-${hash(q.q + uid())}`; used.add(q.id); });

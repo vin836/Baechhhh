@@ -202,16 +202,18 @@ const RE_EXPLAIN = /^(?:解析|解|說明)\s*[:：]\s*(.*)$/;
 const RE_ANS = /^(?:答案?|ANS)\s*[:：]\s*(.*)$/i;
 const RE_OPT = /^[（(]?([A-HＡ-Ｈ])\s*[)）.、．:：]\s*(.*)$/;
 const RE_STAR = /(?<![*＊])\s*[*＊]\s*$/;
+const RE_SRC = /^(?:來源|出處)\s*[:：]\s*(.*)$/;
 const RE_TRUE = /^(O|○|〇|⭕|對|是|T|TRUE|正確)$/i;
 const RE_FALSE = /^(X|×|✕|❌|錯|否|F|FALSE|錯誤)$/i;
 
 function parseBlock(lines, chapter) {
-  let q = '', explain = '', ans = null, mode = 'q';
+  let q = '', explain = '', ans = null, mode = 'q', source = '';
   const opts = [], marks = [];
 
   for (const line of lines) {
     let m;
     if ((m = line.match(RE_Q))) { q = m[1]; mode = 'q'; }
+    else if ((m = line.match(RE_SRC))) { source = m[1].trim(); mode = 's'; }
     else if ((m = line.match(RE_EXPLAIN))) { explain = m[1]; mode = 'e'; }
     else if ((m = line.match(RE_ANS))) { ans = m[1].trim(); mode = 'a'; }
     else if ((m = line.match(RE_OPT)) && toHalf(m[1]).toUpperCase() === LETTERS[opts.length] && mode !== 'e') {
@@ -227,6 +229,7 @@ function parseBlock(lines, chapter) {
   q = q.trim();
   if (!q) return { error: '缺少題目文字' };
   const base = { q, explain: explain.trim(), chapter };
+  if (source) base.source = source;
 
   if (opts.length) {
     if (opts.length < 2) return { error: '選項至少要 2 個' };
@@ -288,6 +291,7 @@ function questionToText(x) {
     out.push(`答: ${x.answer.join(' | ')}`);
   }
   if (x.explain) out.push(`解析: ${x.explain}`);
+  if (x.source) out.push(`來源: ${x.source}`);
   return out.join('\n');
 }
 
@@ -592,6 +596,7 @@ Q: 理想運算放大器的輸入阻抗為無限大。
 
 Q: (1010)₂ 等於十進位多少？
 答: 10 | 十              ← 填空題，多個可接受答案用 | 分隔
+來源: 112 學年第一次段考   ← 題目來源（可省略，作答時會顯示 📌）
 
 ── 支援 Markdown（題目、選項、解析都能用）──
 **粗體**   *斜體*   ==螢光筆==   ~~刪除線~~   \`程式碼\`
@@ -779,6 +784,7 @@ function buildQuestionFromDraft() {
   const q = d.q.trim();
   if (!q) return { error: '請輸入題目' };
   const base = { q, explain: d.explain.trim(), chapter: d.chapter };
+  if (d.source) base.source = d.source;
 
   if (d.type === 'single' || d.type === 'multi') {
     const keep = [];
@@ -994,6 +1000,17 @@ const NUMERIC_OPT = /^[\s(（]*[−\-+]?[\d√π(]/;
 const CALC_RE = /\d\s*[×÷*/+\-−]\s*[\d(√]|[=＝]\s*[−\-]?\d/;
 
 /** 判斷是不是需要計算的題目：選項多半是數字，或解析裡有算式 */
+/** 題目來源：題目自己標的「來源:」→ 解析裡的「仿 ○○ 年統測第 ○ 題」→ 內建題庫依章節的預設來源 */
+function sourceOf(q, bankId) {
+  if (q.source) return q.source;
+  const m = (q.explain || '').match(/仿\s*(\d{2,3})\s*年統測第\s*(\d+)\s*題/);
+  if (m) return `仿 ${m[1]} 統測第 ${m[2]} 題`;
+  const bi = BUILTIN.find((x) => x.id === bankId);
+  if (!bi?.sources) return '';
+  const hit = bi.sources.find(([r]) => new RegExp(r).test(q.chapter || ''));
+  return hit ? hit[1] : '';
+}
+
 function needsBoard(q) {
   if (q.type === 'tf') return false;
   const opts = q.options || [];
@@ -1159,11 +1176,13 @@ VIEWS.quiz = () => {
   }
 
   const bank = getBank(it.b);
+  const src = sourceOf(q, it.b);
   const tags = [
     cur.multiBank ? bank?.name : '',
     q.chapter,
     TYPE_LABEL[q.type],
-  ].filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join(' ');
+  ].filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join(' ')
+    + (src ? ` <span class="tag src">📌 ${esc(src)}</span>` : '');
 
   let body = '';
   if (q.type === 'single' || q.type === 'multi') {
