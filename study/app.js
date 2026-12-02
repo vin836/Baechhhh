@@ -359,6 +359,13 @@ function syncBuiltins() {
         }
         if (state.current?.items?.some((it) => outIds.has(it.q))) state.current = null;
       }
+      // 整個章節拿掉（dropChapters）：題目和作答紀錄一起清
+      if (src.dropChapters) {
+        const cut = new Set(have.questions.filter((q) => src.dropChapters.includes(q.chapter)).map((q) => q.id));
+        have.questions = have.questions.filter((q) => !cut.has(q.id));
+        cut.forEach((id) => delete state.records[id]);
+        if (state.current?.items?.some((it) => cut.has(it.q))) state.current = null;
+      }
       const byId = new Map(have.questions.map((q) => [q.id, q]));
       for (const q of parsed) {
         if (byId.has(q.id)) Object.assign(byId.get(q.id), q);
