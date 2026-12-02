@@ -347,7 +347,17 @@ function syncBuiltins() {
       // 改版時被合併／拿掉的舊內建題（題目開頭符合 drop），且新版沒有的，就移除
       if (src.drop) {
         const keep = new Set(parsed.map((q) => q.id));
-        have.questions = have.questions.filter((q) => keep.has(q.id) || !src.drop.some((p) => (q.q || '').startsWith(p)));
+        const out = have.questions.filter((q) => !keep.has(q.id) && src.drop.some((p) => (q.q || '').startsWith(p)));
+        const outIds = new Set(out.map((q) => q.id));
+        have.questions = have.questions.filter((q) => !outIds.has(q.id));
+        // 題目搬到另一個內建題庫（moveTo）時，作答紀錄跟著搬
+        if (src.moveTo) for (const id of outIds) {
+          if (!state.records[id]) continue;
+          const to = id.replace(src.id, src.moveTo);
+          state.records[to] = state.records[to] || state.records[id];
+          delete state.records[id];
+        }
+        if (state.current?.items?.some((it) => outIds.has(it.q))) state.current = null;
       }
       const byId = new Map(have.questions.map((q) => [q.id, q]));
       for (const q of parsed) {
