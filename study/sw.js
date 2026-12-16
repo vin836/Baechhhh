@@ -1,6 +1,6 @@
 // 刷題本離線快取：有網路時先抓最新版（打開就是新題庫），沒網路或網路太慢才用快取（通勤離線也能用）。
-const CACHE = 'study-quiz-v30';
-const SHELL = ['./', './index.html', './style.css', './app.js', './banks.js', './ai.js', './share.js', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'study-quiz-v31';
+const SHELL = ['./', './index.html', './style.css', './app.js', './banks.js', './ai.js', './share.js', './manifest.webmanifest', './icon.svg', './img/ch5/ta-1.png', './img/ch5/ta-2.png', './img/ch5/ta-3.png', './img/ch5/ta-4.png', './img/ch5/ta-6.png', './img/ch5/tc111-23.png', './img/ch5/tc112-29.png', './img/ch5/tc114-27.png', './img/ch5/tc114-28.png', './img/ch5/tc114-44ab.png', './img/ch5/tc114-44cd.png'];
 const NETWORK_TIMEOUT = 4000;
 
 self.addEventListener('install', (event) => {
