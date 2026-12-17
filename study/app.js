@@ -9,6 +9,8 @@ const BUILTIN = Array.isArray(window.BUILTIN_BANKS) ? window.BUILTIN_BANKS : [];
 const LETTERS = 'ABCDEFGH';
 const TYPE_LABEL = { single: '單選', multi: '多選', tf: '是非', fill: '填空' };
 const CLEAR_STREAK = 2; // 錯題連續答對幾次後移出錯題本
+const SRS_DAYS = [0, 1, 3, 7, 14, 30]; // 間隔複習：答對升一格，第 1～5 格分別隔 1/3/7/14/30 天再出；答錯回第 0 格、明天再出
+const REVIEW_MAX = 20; // 一次到期複習最多幾題
 
 const app = document.getElementById('app');
 
@@ -132,6 +134,11 @@ function fmtDate(t) {
 }
 
 const dayKey = (t) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+/** 本地日期 YYYY-MM-DD（不用 toISOString：台灣早上 8 點前會變成前一天） */
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const todayStr = () => ymd(new Date());
+const addDays = (s, n) => { const [y, mo, d] = s.split('-').map(Number); return ymd(new Date(y, mo - 1, d + n)); };
+const fmtDay = (s) => { const [, mo, d] = s.split('-').map(Number); return `${mo}/${d}`; };
 
 /* ---------- 資料 ---------- */
 
@@ -174,6 +181,21 @@ const findQ = (bankId, qid) => getBank(bankId)?.questions.find((q) => q.id === q
 
 function wrongList() {
   return state.banks.flatMap((b) => b.questions.filter((q) => rec(q.id)?.wrong).map((q) => ({ b, q })));
+}
+
+/* ---------- 間隔複習 ----------
+ * 舊版的作答紀錄沒有 box／due：不改存檔，用「最後作答日 + 連續答對次數」推算，下次作答時才寫入。 */
+const boxOf = (r) => r.box ?? (r.wrong ? 0 : Math.min(r.streak || 0, 5));
+function dueOf(r) {
+  if (!r?.seen) return null;
+  if (r.due) return r.due;
+  return addDays(ymd(new Date(r.last || Date.now())), Math.max(1, SRS_DAYS[boxOf(r)]));
+}
+function dueList(day = todayStr()) {
+  return state.banks
+    .flatMap((b) => b.questions.map((q) => ({ b, q, due: dueOf(rec(q.id)) })))
+    .filter((x) => x.due && x.due <= day)
+    .sort((a, b) => a.due.localeCompare(b.due));
 }
 
 function bankStats(b) {
@@ -486,10 +508,12 @@ function bankGroups() {
 
 VIEWS.home = () => {
   const wl = wrongList().length;
+  const dl = dueList().length;
   const cur = state.current;
   return `
     ${cur ? `<button class="banner resume" data-action="resume">▶ 繼續上次的測驗：${esc(cur.title)}（${cur.idx}/${cur.items.length}）</button>` : ''}
     <button class="banner ai-banner" data-action="ai-open">🤖 AI 拍照出題：丟課本照片自動產生題目 →</button>
+    ${dl ? `<button class="banner due" data-action="start-due">🔁 今天到期要複習 ${dl} 題（間隔複習）→</button>` : ''}
     ${wl ? `<button class="banner" data-action="start-wrong">📕 錯題本有 ${wl} 題，來複習吧 →</button>` : ''}
     ${bankGroups().map(([g, banks]) => {
       const isMain = g === MAIN_GROUP;
@@ -854,6 +878,7 @@ function buildPool({ id, chapter = '', mode = 'all', kind = 'all' }) {
   if (chapter) pool = pool.filter((x) => (x.q.chapter || '') === chapter);
   if (mode === 'wrong') pool = pool.filter((x) => rec(x.q.id)?.wrong);
   if (mode === 'new') pool = pool.filter((x) => !rec(x.q.id)?.seen);
+  if (mode === 'due') { const t = todayStr(); pool = pool.filter((x) => { const d = dueOf(rec(x.q.id)); return d && d <= t; }); }
   if (kind === 'calc') pool = pool.filter((x) => needsBoard(x.q));
   if (kind === 'concept') pool = pool.filter((x) => !needsBoard(x.q));
   return pool;
@@ -873,6 +898,7 @@ VIEWS.setup = ({ id, chapter = '', mode = 'all', kind = 'all' }) => {
     all: buildPool({ id, chapter, mode: 'all', kind }).length,
     new: buildPool({ id, chapter, mode: 'new', kind }).length,
     wrong: buildPool({ id, chapter, mode: 'wrong', kind }).length,
+    due: buildPool({ id, chapter, mode: 'due', kind }).length,
   };
   if (!counts[mode]) mode = 'all';
   const st = state.settings;
@@ -898,7 +924,7 @@ VIEWS.setup = ({ id, chapter = '', mode = 'all', kind = 'all' }) => {
         </div>` : ''}
       <div class="field"><span class="label">出題方式</span>
         <div class="seg">
-          ${[['all', '全部'], ['new', '沒做過的'], ['wrong', '只練錯題']].map(([v, l]) => `
+          ${[['all', '全部'], ['new', '沒做過的'], ['due', '🔁 到期複習'], ['wrong', '只練錯題']].map(([v, l]) => `
             <label><input type="radio" name="mode" value="${v}" ${mode === v ? 'checked' : ''} ${counts[v] ? '' : 'disabled'}> ${l}（${counts[v]}）</label>`).join('')}
         </div>
       </div>
@@ -930,7 +956,7 @@ AFTER.setup = ({ id }) => {
     const { chapter, mode, kind } = read();
     const b = getBank(id);
     const name = b ? b.name : id === 'all' ? '綜合練習' : `${id.slice(2)}・混合`;
-    const modeName = { all: '', new: '・新題', wrong: '・錯題' }[mode];
+    const modeName = { all: '', new: '・新題', due: '・複習', wrong: '・錯題' }[mode];
     const kindName = { all: '', concept: '・觀念', calc: '・計算' }[kind];
     startQuiz({ id, chapter, mode, kind, title: `${name}${chapter ? '・' + chapter : ''}${kindName}${modeName}` });
   });
@@ -967,8 +993,11 @@ function startQuiz({ id = 'all', chapter = '', mode = 'all', kind = 'all', ids =
 
 function record(id, ok) {
   const r = (state.records[id] ||= { seen: 0, correct: 0, streak: 0, wrong: false, wrongCount: 0 });
+  const box = boxOf(r);
   r.seen++;
   r.last = Date.now();
+  r.box = ok ? Math.min(box + 1, 5) : 0;
+  r.due = addDays(todayStr(), ok ? SRS_DAYS[r.box] : 1);
   if (ok) {
     r.correct++;
     r.streak++;
@@ -1252,6 +1281,7 @@ VIEWS.quiz = () => {
         <div class="title">${it.ok ? '✓ 答對了！' : '✗ 答錯了'}</div>
         ${it.ok ? '' : `<div>正確答案：${mdLine(correctTextInQuiz(q, it))}</div>`}
         ${it.cleared ? `<div>🎉 已連續答對 ${CLEAR_STREAK} 次，移出錯題本</div>` : ''}
+        ${rec(q.id)?.due ? `<div class="next-review">🔁 下次複習：${fmtDay(rec(q.id).due)}</div>` : ''}
         ${q.explain ? `<div class="explain md">💡 ${md(q.explain)}</div>` : ''}
       </div>
       <div class="next-bar"><button class="btn primary block" data-action="next">${last ? '看結果 🏁' : '下一題 →'}</button></div>`;
@@ -1390,7 +1420,7 @@ VIEWS.wrong = () => {
                 <div class="ans">✓ ${mdLine(answerText(q, q.answer))}</div>
                 ${q.explain ? `<div class="explain md">💡 ${md(q.explain)}</div>` : ''}
                 <div class="foot">
-                  <span>錯 ${r.wrongCount || 1} 次・連續答對 ${r.streak}/${CLEAR_STREAK}</span>
+                  <span>錯 ${r.wrongCount || 1} 次・連續答對 ${r.streak}/${CLEAR_STREAK}・下次 ${fmtDay(dueOf(r))}</span>
                   <button class="btn ghost small" data-action="unwrong" data-id="${q.id}">我會了，移出</button>
                 </div>
               </div>`;
@@ -1417,6 +1447,15 @@ VIEWS.stats = () => {
   const todayCount = state.history.filter((h) => dayKey(h.t) === today).reduce((s, h) => s + h.total, 0);
   const totalTime = state.history.reduce((s, h) => s + h.dur, 0);
   const banksWithData = state.banks.map((b) => ({ b, s: bankStats(b) }));
+  const t = todayStr();
+  const dueNow = dueList(t);
+  const dueWeek = dueList(addDays(t, 7)).length;
+  const dueByBank = new Map();
+  dueNow.forEach((x) => dueByBank.set(x.b.id, (dueByBank.get(x.b.id) || 0) + 1));
+  const days14 = Array.from({ length: 14 }, (_, i) => addDays(t, i - 13));
+  const perDay = new Map(days14.map((d) => [d, 0]));
+  for (const h of state.history) { const d = ymd(new Date(h.t)); if (perDay.has(d)) perDay.set(d, perDay.get(d) + h.total); }
+  const maxDay = Math.max(1, ...perDay.values());
 
   return `
     <div class="section-head"><h1>📈 學習統計</h1></div>
@@ -1425,6 +1464,16 @@ VIEWS.stats = () => {
       <div class="card stat"><div class="v">${practiceStreak()} 天</div><div class="k">連續練習</div></div>
       <div class="card stat"><div class="v">${att ? pct(cor, att) + '%' : '—'}</div><div class="k">整體正確率（${att} 題次）</div></div>
       <div class="card stat"><div class="v">${fmtDuration(totalTime).replace(/ \d+ 秒$/, '')}</div><div class="k">累計練習時間</div></div>
+      <div class="card stat"><div class="v">${dueNow.length}</div><div class="k">今天到期要複習</div></div>
+      <div class="card stat"><div class="v">${dueWeek}</div><div class="k">7 天內到期</div></div>
+    </div>
+    ${dueNow.length ? `<button class="btn primary block" style="margin-top:10px" data-action="start-due">🔁 開始到期複習（${Math.min(dueNow.length, REVIEW_MAX)} 題）</button>` : ''}
+    <p class="small muted">間隔複習：答對後隔 ${SRS_DAYS.slice(1).join('／')} 天再出；答錯明天再出。</p>
+
+    <div class="section-head"><h2>最近 14 天作答題數</h2></div>
+    <div class="card">
+      <div class="day-chart">${days14.map((d) => `<div class="col"><span class="v">${perDay.get(d) || ''}</span><div class="bar" style="height:${Math.round((perDay.get(d) / maxDay) * 100)}%"></div></div>`).join('')}</div>
+      <div class="day-x">${days14.map((d) => `<span>${Number(d.slice(8))}</span>`).join('')}</div>
     </div>
 
     <div class="section-head"><h2>各科正確率</h2></div>
@@ -1435,7 +1484,7 @@ VIEWS.stats = () => {
           <div class="meter" style="margin:0"><i style="width:${pct(s.cor, s.att)}%;${s.att && pct(s.cor, s.att) < 60 ? 'background:var(--bad)' : ''}"></i></div>
           <span class="pct">${s.att ? pct(s.cor, s.att) + '%' : '—'}</span>
         </div>
-        <div class="small muted" style="margin:2px 0 10px">已練 ${s.seen}/${s.total} 題${s.wrong ? `・錯題 ${s.wrong}` : ''}</div>`).join('') : '<p class="muted">還沒有題庫</p>'}
+        <div class="small muted" style="margin:2px 0 10px">已練 ${s.seen}/${s.total} 題${s.wrong ? `・錯題 ${s.wrong}` : ''}${dueByBank.get(b.id) ? `・今天到期 ${dueByBank.get(b.id)}` : ''}</div>`).join('') : '<p class="muted">還沒有題庫</p>'}
     </div>
 
     <div class="section-head"><h2>最近的測驗</h2></div>
@@ -1447,10 +1496,10 @@ VIEWS.stats = () => {
 
     <div class="section-head"><h2>資料管理</h2></div>
     <div class="card stack">
-      <p class="small muted">所有資料只存在這支手機的瀏覽器裡。換手機或清除瀏覽資料前，請先「匯出備份」。</p>
+      <p class="small muted">所有資料只存在這支手機的瀏覽器裡。換手機或清除瀏覽資料前，請先「匯出備份」。匯入備份是「合併」：不會刪掉或改掉手機上已有的題目，作答紀錄以較新的為準。</p>
       <div class="row">
         <button class="btn small" data-action="export-all">⬇️ 匯出備份</button>
-        <label class="btn small">⬆️ 匯入備份<input type="file" accept=".json,application/json" id="importFile" hidden></label>
+        <label class="btn small">⬆️ 匯入備份<input type="file" accept=".json,application/json" id="backupFile" hidden></label>
         <button class="btn small" data-action="restore-builtin">♻️ 補回內建題庫</button>
         <button class="btn small" data-action="check-update">🔄 檢查更新</button>
       </div>
@@ -1466,23 +1515,51 @@ VIEWS.stats = () => {
 };
 
 AFTER.stats = () => {
-  document.getElementById('importFile')?.addEventListener('change', async (e) => {
+  document.getElementById('backupFile')?.addEventListener('change', async (e) => {
     const file = e.target.files[0];
+    e.target.value = '';
     if (!file) return;
+    let data;
     try {
-      const data = JSON.parse(await file.text());
+      data = JSON.parse(await file.text());
       if (!data || !Array.isArray(data.banks)) throw new Error('bad');
-      if (!confirm(`要用「${file.name}」覆蓋目前所有資料嗎？\n（題庫 ${data.banks.length} 個）`)) return;
-      const d = defaultState();
-      state = { ...d, ...data, settings: { ...d.settings, ...data.settings } };
-      save();
-      toast('匯入完成');
-      render();
     } catch {
-      toast('這不是有效的備份檔');
+      toast('這不是刷題本的備份檔（題庫 .txt 請到首頁「📥 匯入」）');
+      return;
     }
+    if (!confirm(`要把「${file.name}」合併進來嗎？\n（備份裡有 ${data.banks.length} 個題庫）\n\n手機上已有的題目不會被刪除或改掉；同一題的作答紀錄以較新的為準。`)) return;
+    const c = mergeBackup(data);
+    toast(`合併完成：新題庫 ${c.banks}、新題目 ${c.questions}、作答紀錄 ${c.records}、測驗紀錄 ${c.history}`);
+    render();
   });
 };
+
+/** 備份合併：只新增、不刪除；題目以手機上現有的為準，作答紀錄比最後作答時間 */
+function mergeBackup(data) {
+  const c = { banks: 0, questions: 0, records: 0, history: 0 };
+  const gone = new Set(window.REMOVED_BUILTINS || []);
+  for (const nb of data.banks) {
+    if (!nb?.id || !Array.isArray(nb.questions) || gone.has(nb.id)) continue;
+    const have = getBank(nb.id);
+    if (!have) { state.banks.push(nb); c.banks++; c.questions += nb.questions.length; continue; }
+    const ids = new Set(have.questions.map((q) => q.id));
+    for (const q of nb.questions) if (q?.id && !ids.has(q.id)) { have.questions.push(q); c.questions++; }
+  }
+  for (const [id, r] of Object.entries(data.records || {})) {
+    const cur = state.records[id];
+    if (r && typeof r === 'object' && (!cur || (r.last || 0) > (cur.last || 0))) { state.records[id] = r; c.records++; }
+  }
+  const seenT = new Set(state.history.map((h) => h.t));
+  for (const h of data.history || []) if (h?.t && !seenT.has(h.t)) { state.history.push(h); c.history++; }
+  state.history.sort((a, b) => b.t - a.t);
+  if (state.history.length > 300) state.history.length = 300;
+  for (const [k, v] of Object.entries(data.builtinVersions || {})) {
+    if (getBank(k)) state.builtinVersions[k] = Math.max(state.builtinVersions[k] || 0, v);
+  }
+  syncBuiltins();
+  save();
+  return c;
+}
 
 /* ---------- 動作 ---------- */
 
@@ -1500,6 +1577,10 @@ const ACTIONS = {
     const name = id ? getBank(id)?.name : '全部';
     startQuiz({ ids: list.map((x) => [x.b.id, x.q.id]), title: `錯題複習・${name}` });
   },
+  'start-due': ({ id }) => {
+    const list = dueList().filter((x) => !id || x.b.id === id).slice(0, REVIEW_MAX);
+    startQuiz({ ids: list.map((x) => [x.b.id, x.q.id]), title: `到期複習${id ? '・' + getBank(id)?.name : ''}` });
+  },
   'retry-wrong': () => {
     const r = state.lastResult;
     startQuiz({ ids: r.wrong.map(([b, q]) => [b, q]), title: `重練錯題・${r.title}` });
@@ -1507,15 +1588,16 @@ const ACTIONS = {
 
   pick: ({ i }) => submitAnswer(Number(i)),
   toggle: ({ i }) => {
-    const it = state.current.items[state.current.idx];
+    const it = state.current?.items[state.current.idx];
+    if (!it) return;
     const n = Number(i);
     it.picks = it.picks.includes(n) ? it.picks.filter((x) => x !== n) : [...it.picks, n];
     save();
     render();
   },
   'submit-multi': () => {
-    const it = state.current.items[state.current.idx];
-    if (it.picks.length) submitAnswer([...it.picks]);
+    const it = state.current?.items[state.current.idx];
+    if (it?.picks.length) submitAnswer([...it.picks]);
   },
   next: nextQuestion,
   'toggle-board': () => {
@@ -1526,6 +1608,7 @@ const ACTIONS = {
   },
   quit: () => {
     const cur = state.current;
+    if (!cur) { go('home', {}, { replace: true }); return; }
     const done = cur.items.filter((i) => i.answer !== null).length;
     if (!done) {
       if (confirm('要離開這次測驗嗎？')) { state.current = null; save(); go('home', {}, { replace: true }); }
@@ -1631,7 +1714,7 @@ const ACTIONS = {
 
   'export-all': () => {
     const { current, ...rest } = state;
-    const stamp = new Date().toISOString().slice(0, 10);
+    const stamp = todayStr();
     download(`刷題本備份-${stamp}.json`, JSON.stringify({ app: 'study-quiz', exported: Date.now(), ...rest }), 'application/json');
   },
   'restore-builtin': () => {

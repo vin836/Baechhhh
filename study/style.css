@@ -57,7 +57,7 @@ button { cursor: pointer; }
 }
 .brand {
   display: flex; align-items: center; gap: 8px;
-  border: 0; background: none; padding: 0;
+  border: 0; background: none; padding: 0; min-height: 44px;
   font-weight: 700; font-size: 1.15rem;
 }
 
@@ -116,7 +116,7 @@ h3 { font-size: 1.02rem; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 42px; padding: 0 16px;
+  min-height: 44px; padding: 0 16px;
   border-radius: 10px; border: 1px solid var(--line);
   background: var(--card); font-weight: 600;
   transition: transform .08s, background .15s;
@@ -125,7 +125,7 @@ h3 { font-size: 1.02rem; }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .btn.danger { color: var(--bad); }
 .btn.ghost { border-color: transparent; background: transparent; }
-.btn.small { min-height: 34px; padding: 0 12px; font-size: .88rem; }
+.btn.small { min-height: 44px; padding: 0 12px; font-size: .88rem; } /* 手機手指點得到：至少 44px */
 .btn.block { width: 100%; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -155,7 +155,7 @@ h3 { font-size: 1.02rem; }
 .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .seg label {
   display: flex; align-items: center; gap: 6px;
-  padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px;
+  min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--card); font-size: .92rem; cursor: pointer;
 }
 .seg input { accent-color: var(--primary); }
@@ -286,6 +286,7 @@ details.help pre {
 .bank-ico { font-size: 1.5rem; line-height: 1; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px;
   padding: 8px 12px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--card);
   font-size: .9rem;
@@ -317,7 +318,7 @@ textarea.short { min-height: 84px; font-family: inherit; font-size: 1rem; }
 }
 .board-bar button {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 34px; height: 32px; padding: 0 8px;
+  min-width: 44px; height: 44px; padding: 0 8px;
   border: 1px solid var(--line); border-radius: 8px;
   background: var(--bg); font-size: .82rem;
 }
@@ -390,3 +391,13 @@ a.btn { text-decoration: none; color: inherit; }
 #aiText { min-height: 260px; }
 
 .tag.src { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+
+/* 間隔複習 */
+.banner.due { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.next-review { margin-top: 6px; font-size: .88rem; opacity: .85; }
+.day-chart { display: flex; align-items: flex-end; gap: 3px; height: 120px; padding-top: 14px; }
+.day-chart .col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.day-chart .bar { width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--primary); }
+.day-chart .v { font-size: .68rem; color: var(--muted); }
+.day-x { display: flex; gap: 3px; }
+.day-x span { flex: 1; min-width: 0; text-align: center; font-size: .66rem; color: var(--muted); }
