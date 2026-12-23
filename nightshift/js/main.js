@@ -57,7 +57,7 @@ async function loadPhysics() {
 }
 async function startHost(isSolo) {
   isHost = true; solo = isSolo; meId = 'p0'; nextId = 1; members = new Map([['p0', { id: 'p0', uid, pid, name: myName(), c: 0, hat: myHat(), cid: null, peer: null, seen: Infinity }]]);
-  $('waitMsg').textContent = '準備中…'; show('wait'); const mine = (session = {});
+  $('waitMsg').textContent = '準備中…'; $('waitSub').textContent = ''; show('wait'); const mine = (session = {});
   try { await loadPhysics(); } catch { if (session === mine) backToMenu('遊戲載入失敗，請檢查網路後重新整理。'); return; }
   if (session !== mine) return;
   if (solo) { voice = new Voice(null); syncRoom(); chooseSave(); return; }
@@ -163,10 +163,11 @@ setInterval(() => { // 太久沒消息的玩家視為離線
 // ---------- 加入別人的房間 ----------
 function startJoin(c, retry = 0) {
   isHost = false; solo = false; code = c; meId = null; roomN = phN = 0; const name = myName(), mine = (session = {});
-  $('waitMsg').textContent = retry ? '重新連線中…' : '尋找房間 ' + c + '…'; show('wait'); let hi; const hello = () => net?.send({ k: 'hi', uid, pid, name, hat: myHat() });
+  $('waitMsg').textContent = retry ? '重新連線中…' : '尋找房間 ' + c + '…'; $('waitSub').textContent = ''; show('wait'); let hi; const hello = () => net?.send({ k: 'hi', uid, pid, name, hat: myHat() });
   net = joinRoom(c, {
     onOpen: () => { closeVoice(); voice = new Voice(net.peer); hello(); hi = setInterval(() => { if (meId) clearInterval(hi); else hello(); }, 1500); },
     onError: (m) => { clearInterval(hi); if (session !== mine) return; retry && retry < 4 ? setTimeout(() => { if (session === mine) startJoin(c, retry + 1); }, 1500) : backToMenu(m); },
+    onState: (w) => { if (session === mine) $('waitSub').textContent = { signal: '還連不上配對伺服器，正在重試。', none: '找不到這個房間，正在重試。請確認房號，並請房主把遊戲開著。', quiet: '房主沒有回應，正在重試。請房主回到遊戲畫面。', blocked: '找到房主了，但網路連不通，正在重試。' }[w] || ''; },
     onClose: () => { clearInterval(hi); if (session !== mine) return; closeVoice(); net = null; phase = 'menu'; night = null; snap = null; ambience(false); startJoin(c, 1); },
     onMsg: (m) => { if (session === mine) clientMsg(m); },
   });
@@ -333,7 +334,7 @@ let frameMs = 0;
 let qrFor = ''; const link = () => location.origin + location.pathname + '?room=' + code;
 async function renderLobby() {
   $('roomCode').textContent = code; $('crew').replaceChildren(...crewList(true)); $('startBtn').hidden = !isHost; $('startBtn').textContent = roster.size > 1 ? `${roster.size} 個人，開始上班` : '先自己上班';
-  $('lobbyNote').textContent = isHost ? '朋友中途也能加入。你的畫面要保持開啟。' : '等房主按開始…';
+  $('lobbyNote').textContent = isHost ? '傳完連結請回到這個畫面，切走的話朋友會進不來。朋友中途也能加入。' : '等房主按開始…';
   if (qrFor !== code) {
     qrFor = code; const { qrcode } = await import('../vendor/qrcode.mjs'), q = qrcode(0, 'M'); q.addData(link()); q.make(); const n = q.getModuleCount(), s = Math.max(3, Math.floor(300 / (n + 8))), c = $('qr'); c.width = c.height = s * (n + 8);
     const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#21282a'; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect((x + 4) * s, (y + 4) * s, s, s);
