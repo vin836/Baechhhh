@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d1418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="1～4 人合作的搞笑恐怖搬貨遊戲。手機、電腦打開網頁就能一起玩。">
+<title>噓，夜班中</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="slats" aria-hidden="true" hidden></div>
+  <div id="blood" aria-hidden="true"></div>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="stat">
+    <div class="r1"><b id="clock">22:00</b><span>車上 <b id="tot">$0</b></span></div>
+    <div class="bar"><i id="qbar"></i></div>
+    <span id="need"></span>
+  </div>
+  <div class="tr">
+    <button class="chip" id="mapBtn" type="button">地圖</button>
+    <button class="chip" id="micBtn" type="button" aria-pressed="false"><span id="micTxt">開麥</span><i id="micLv"></i></button>
+    <button class="chip" id="menuBtn" type="button">選單</button>
+  </div>
+  <div id="go" hidden></div>
+  <div id="hint" hidden></div>
+  <div id="cross" aria-hidden="true"></div>
+  <div id="prompt" hidden><b id="ptxt"></b><small id="psub"></small></div>
+  <div id="mapBox" hidden><canvas id="mapCv" width="600" height="660"></canvas></div>
+  <div id="vit">
+    <div class="hp"><span id="hpn">100</span><div class="bar"><i id="hpb"></i></div></div>
+    <div class="bar st" id="stam"><i id="stb"></i><u id="cutHurt"></u><u id="cutLoad"></u></div>
+  </div>
+  <div id="toolBox" hidden><button id="toolBtn" type="button"><span id="toolName"></span><b id="toolN"></b></button><button id="swapBtn" type="button" aria-label="換道具">換</button></div>
+  <div id="stick"><i id="knob"></i></div>
+  <div class="pads">
+    <button id="useBtn" type="button">拿</button>
+    <button id="jumpBtn" type="button">跳</button>
+    <button id="crouchBtn" type="button">蹲</button>
+    <button id="lightBtn" type="button">燈</button>
+    <button id="throwBtn" type="button" hidden>丟</button>
+    <button id="scanBtn" type="button">掃描</button>
+    <button id="sayBtn" type="button">喊</button>
+  </div>
+  <div id="says" hidden></div>
+  <div class="keys" aria-hidden="true"><span><kbd>R</kbd>掃描</span><span><kbd>F</kbd>燈</span><span><kbd>C</kbd>蹲</span><span><kbd>G</kbd>丟</span><span><kbd>M</kbd>地圖</span><span><kbd>1</kbd>–<kbd>6</kbd>喊話</span></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<main id="screens">
+  <section class="card menu" data-s="menu">
+    <h1><i>噓，</i>夜班中</h1>
+    <p class="lead">半夜進廢棄大樓搬值錢的東西，搬夠額度才能下班。1～4 人合作。</p>
+    <label>你的名字<input id="name" maxlength="8" autocomplete="off" placeholder="例如：阿明"></label>
+    <button class="btn main" id="hostBtn" type="button">開房間</button>
+    <div class="join">
+      <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="輸入房號" aria-label="房號">
+      <button class="btn" id="joinBtn" type="button">加入</button>
+    </div>
+    <button class="btn" id="soloBtn" type="button">一個人上班</button>
+    <div class="links"><button id="howBtn" type="button">怎麼玩</button><button data-notes type="button">怪物筆記</button><button id="setBtn" type="button">設定</button></div>
+    <details><summary>換帽子</summary><p class="note" id="lifeTxt"></p><div id="hats"></div></details>
+  </section>
+
+  <section class="card wide" data-s="how" hidden>
+    <h2>怎麼玩</h2>
+    <ol class="how">
+      <li><b>把貨搬回卡車就能換錢。</b>三個晚上內搬到額度，合約就過關。</li>
+      <li><b>撞到會掉價，摔太兇會碎。</b>推車裡的貨比較耐撞，超過 12 公斤的最好兩個人抬。</li>
+      <li><b>怪物不會走出大門。</b>每種怪都有一個弱點，遇過就會寫進怪物筆記。</li>
+      <li><b>被追就躲進衣櫃或置物櫃。</b>要先甩開怪物的視線，被看著躲進去會被拖出來。</li>
+      <li><b>記得翻抽屜。</b>可能有鈔票、懷錶或道具，也可能是空的。</li>
+      <li><b>血歸零會變成紙箱。</b>隊友把箱子搬回卡車，你就復活。全員都變紙箱時，20 秒內沒人蹦回卡車，那晚就白做工。</li>
+      <li><b>體力只有一條。</b>受傷和搬重物都會讓上限變短。</li>
+    </ol>
+    <table class="tkeys">
+      <tr><th></th><th>手機</th><th>電腦</th></tr>
+      <tr><td>走、跑</td><td>左半邊拖曳，推到底是跑</td><td>WASD、Shift</td></tr>
+      <tr><td>看</td><td>右半邊拖曳</td><td>滑鼠</td></tr>
+      <tr><td>拿、放、開門、躲藏、翻抽屜</td><td>大按鈕</td><td>左鍵或 E</td></tr>
+      <tr><td>用道具、換道具</td><td>道具按鈕、換</td><td>右鍵或 X、Q</td></tr>
+      <tr><td>蹲、跳、丟</td><td>同名按鈕</td><td>C、空白鍵、G</td></tr>
+      <tr><td>燈、掃描、地圖</td><td>同名按鈕</td><td>F、R、M</td></tr>
+      <tr><td>貨物拿遠拿近</td><td>不用調</td><td>滾輪</td></tr>
+    </table>
+    <button class="btn main" data-back type="button">知道了</button>
+  </section>
+
+  <section class="card wide" data-s="notes" hidden>
+    <h2>怪物筆記</h2>
+    <div id="notes"></div>
+    <button class="btn main" data-back type="button">闔上</button>
+  </section>
+
+  <section class="card" data-s="wait" hidden>
+    <h2 id="waitMsg">連線中…</h2>
+    <button class="btn" id="cancelBtn" type="button">取消</button>
+  </section>
+
+  <section class="card" data-s="save" hidden>
+    <h2>上次還沒下班</h2>
+    <p id="saveInfo"></p>
+    <button class="btn main" id="contBtn" type="button">接著上次</button>
+    <button class="btn" id="freshBtn" type="button">從第 1 期重新開始</button>
+  </section>
+
+  <section class="card" data-s="lobby" hidden>
+    <p class="cap">房號</p>
+    <div class="code" id="roomCode"></div>
+    <div class="invite">
+      <canvas id="qr" width="150" height="150" aria-label="加入房間的 QR code"></canvas>
+      <div><p>朋友掃描 QR code，或打開同一個網頁輸入房號。</p><button class="btn" id="shareBtn" type="button">分享連結</button></div>
+    </div>
+    <ul class="crew" id="crew"></ul>
+    <button class="btn main" id="startBtn" type="button">開始上班</button>
+    <p class="note" id="lobbyNote"></p>
+    <div class="links"><button id="leaveBtn" type="button">離開房間</button></div>
+  </section>
+
+  <section class="card base" data-s="base" hidden>
+    <header>
+      <div><h2 id="bTitle"></h2><p id="bNight"></p></div>
+      <div class="wal"><span>公款</span><b id="bWallet"></b></div>
+      <div class="quota"><div class="bar"><i id="bBar"></i></div><p id="bQuota"></p></div>
+    </header>
+    <div class="cols">
+      <div class="c1"><h3>今晚去哪</h3><div id="locs"></div>
+        <div id="bCrewBox"><h3>今晚的班</h3><ul class="crew" id="bCrew"></ul></div>
+      </div>
+      <div class="c2"><h3>道具（自己帶）</h3><div id="tools"></div><h3>升級（全隊有效）</h3><div id="upg"></div></div>
+    </div>
+    <footer>
+      <button class="btn main" id="goBtn" type="button">出發</button><p class="note" id="bNote"></p>
+      <div class="links"><button id="bCode" type="button"></button><button data-notes type="button">怪物筆記</button><button id="bLeave" type="button">離開</button></div>
+    </footer>
+  </section>
+
+  <section class="card" data-s="res" hidden>
+    <span class="stamp" id="rStamp"></span>
+    <h2 id="rTitle"></h2>
+    <table class="bill" id="rBill"></table>
+    <div class="quota"><div class="bar"><i id="rBar"></i></div><p id="rQuota"></p></div>
+    <ul class="crew res" id="rCrew"></ul>
+    <p id="rTotal" hidden></p>
+    <p id="rHat" class="hatmsg" hidden></p>
+    <button class="btn main" id="nextBtn" type="button"></button>
+    <p class="note" id="rNote"></p>
+    <div class="links"><button id="rLeave" type="button">離開</button></div>
+  </section>
+
+  <section class="card" data-s="pause" hidden>
+    <h2 id="pTitle">選單</h2>
+    <p class="note" id="pCode"></p>
+    <button class="btn main" id="resumeBtn" type="button">回去工作</button>
+    <label>轉視角速度<input id="sens" type="range" min="0.3" max="2.5" step="0.1"></label>
+    <div class="two"><button class="btn" id="qBtn" type="button"></button><button class="btn" id="muteBtn" type="button"></button></div>
+    <button class="btn" id="quitBtn" type="button">離開遊戲</button>
+  </section>
+</main>
+
+<noscript>這個遊戲需要開啟 JavaScript。</noscript>
+<script src="vendor/peerjs.min.js" defer></script>
+<script type="module" src="js/main.js" onerror="var t=document.getElementById('toast');t.textContent='遊戲沒有載入完成，請重新整理';t.className='on red'"></script>
+</body>
+</html>
